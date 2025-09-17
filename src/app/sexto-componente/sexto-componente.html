@@ -14,25 +14,57 @@
   <!--Cidade-->
   <input type="text" formcontrolName="cidade" placeholder="Cidade" class="form-control">
 
+@if (formulario.get('cidade').hasError('required') && formulario.get
+('cidade').touched) {<p class= "alert-warning">O campo cidade éobrigatório</p>}
+
+@if (formulario.get('cidade').hasError('minlength') && formulario.get
+('cidade'). touched) {<p class= "alert alert-warning">O campo cidade precisa conter pleo menos 3 caracteres</p>}
+
+
   <!--Idade-->
-  <input type="number" formcontrolName="idade" placeholder="Idade" class="form-control">
+  @if (formulario.get('idade').hasError('required') && formulario.get('idade').
+  touched) {<p class= "alert alert-warning"> O campo idade é obrigatório </p>}
+
+@if (formulario.get('idade'). hasError('required') && formulario.get('idade').
+touched){<p class="alert alert-waning">O campo idade não aceita números inferiores a 0 </p>}
+
+@if (formulario.get('idade').hasError('max') && formulario.get('idadee').
+touched) {<p class="alert alert-warning"> O campo idade não aceita números superiores a 120</p>}
+
+
+
+<input type="number" formcontrolName="idade" placeholder="Idade" class="form-control">
 
   <!--Botões do Formulário-->
-  <input type="button" value="Cadastrar" class="btn btn-primary">
-  <input type="button" value="Alterar" class="btn btn-primary">
-  <input type="button" value="Remover" class="btn btn-primary">
-  <input type="button" value="Cancelar" class="btn btn-primary">
+  @if (btnCadastrar){
+    <input type="button" value="Cadastrar" (click)="Cadastrar()"
+    
+    class="btn btn-primary"[disabled]="formulario.invalid">
+ 
+  }@else {
+    <input type="button" value="Alterar" class="btn btn-primary">
+    <input type="button" value="Remover" class="btn btn-primary">
+    <input type="button" value="Cancelar" class="btn btn-primary">
+  }
+  
 </form>
 
 <table class="table">
   <thead>
     <tr>
-      <th>#</th>
-      <th>Nome</th>
-      <th>Idade</th>
-      <th>Cidade</th>
-      <th>Selecionar</th>
+      Selecionar
     </tr>
   </thead>
-  <tbody></tbody>
+  <tbody>
+   
+    <tr *ngFor="let v of vetor;index as indice">
+      
+      <td>{{indice}}</td>
+      <td>{{v.nome}}</td>
+      <td>{{v.idade}}</td>
+      <td>{{v.cidade}}</td>
+      <td> <button class="btn
+        btn-primary">Selecionar</button></td>
+    </tr>
+  </tbody>
 </table>
